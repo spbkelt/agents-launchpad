@@ -1,0 +1,93 @@
+# ═══════════════════════════════════════════════════════════
+# Agents Launchpad — Docker Compose (slim)
+# ═══════════════════════════════════════════════════════════
+#
+# Two services:
+#   api       — FastAPI + SQLite + Docker SDK (provisions Gateways)
+#   frontend  — Next.js 14 dashboard
+#
+# Gateway containers are managed by the Docker SDK (not compose).
+# View them with: docker ps --filter "label=openclaw.managed=true"
+#
+# Upgrade path (v1.0 multi-tenant):
+#   Add PostgreSQL, Redis, Qdrant as backing services.
+#   Swap DATABASE_URL to postgresql+asyncpg://...
+#
+# Access:
+#   Dashboard:  http://localhost:3000
+#   API Docs:   http://localhost:8000/api/v1/docs
+# ═══════════════════════════════════════════════════════════
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: agents-launchpad-api
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///data/openclaw.db
+      - SECRET_KEY=${SECRET_KEY:-change-me-before-deploy}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:8000,http://agents-launchpad.local:3000,http://agents-launchpad.local:8000}
+      - BASE_DOMAIN=${BASE_DOMAIN:-localhost}
+      - DEBUG=${DEBUG:-false}
+      - WORKSPACE_ROOT=/var/lib/openclaw/workspace
+      - GATEWAY_DATA_DIR=/var/lib/openclaw/gateways
+      # Gateway image + workspace volume names (must match your project name)
+      - OPENCLAW_IMAGE=${OPENCLAW_IMAGE:-agents-gateway:local}
+      - WORKSPACE_VOLUME=${COMPOSE_PROJECT_NAME:-agents-launchpad}_workspace
+      - OPENCLAW_INTERNAL_NETWORK=${COMPOSE_PROJECT_NAME:-agents-launchpad}_internal
+      - OPENCLAW_PUBLIC_NETWORK=${COMPOSE_PROJECT_NAME:-agents-launchpad}_public
+      # LLM API keys — read from .env, passed to Gateway containers at deploy time
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+    volumes:
+      - sqlite-data:/data
+      - gateway-data:/var/lib/openclaw/gateways
+      - workspace:/var/lib/openclaw/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - public
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: runner
+    container_name: agents-launchpad-frontend
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://agents-launchpad.local:8000/api/v1}
+    networks:
+      - public
+
+volumes:
+  sqlite-data:
+  gateway-data:
+  workspace:
+
+networks:
+  public:
+    name: ${COMPOSE_PROJECT_NAME:-agents-launchpad}_public
+  internal:
+    name: ${COMPOSE_PROJECT_NAME:-agents-launchpad}_internal
+    internal: true

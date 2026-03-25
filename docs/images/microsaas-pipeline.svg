@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" fill="none">
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; }
+    .title { font-size: 20px; font-weight: 800; fill: #f4f4f5; }
+    .phase { font-size: 10px; font-weight: 700; fill: #a1a1aa; letter-spacing: 2px; }
+    .agent { font-size: 12px; font-weight: 700; fill: white; }
+    .detail { font-size: 9px; fill: #a1a1aa; }
+    .model { font-size: 8px; font-weight: 600; }
+  </style>
+  <rect width="900" height="520" rx="12" fill="#18181b"/>
+  <text x="30" y="38" class="title">Micro SaaS Discovery — Pipeline Architecture</text>
+
+  <!-- Phase 1: Research -->
+  <text x="30" y="80" class="phase" fill="#ec4899">RESEARCH PHASE</text>
+  <!-- PM -->
+  <rect x="340" y="90" width="220" height="50" rx="8" fill="#581c87"/>
+  <text x="390" y="115" class="agent">🧠 Product Manager</text>
+  <text x="390" y="130" class="detail">Orchestrator · Sonnet $3/$15</text>
+
+  <!-- Arrows down to scanners -->
+  <line x1="390" y1="140" x2="130" y2="170" stroke="#ec4899" stroke-width="1.5"/>
+  <line x1="450" y1="140" x2="450" y2="170" stroke="#ec4899" stroke-width="1.5"/>
+  <line x1="510" y1="140" x2="770" y2="170" stroke="#ec4899" stroke-width="1.5"/>
+
+  <!-- Scanners -->
+  <rect x="30" y="170" width="200" height="45" rx="6" fill="#831843"/>
+  <text x="50" y="193" class="agent">🔍 Scanner 1: Reddit</text>
+  <text x="50" y="206" class="model" fill="#f9a8d4">Haiku $1/$5</text>
+
+  <rect x="350" y="170" width="200" height="45" rx="6" fill="#831843"/>
+  <text x="370" y="193" class="agent">🔍 Scanner 2: HN</text>
+  <text x="370" y="206" class="model" fill="#f9a8d4">Haiku $1/$5</text>
+
+  <rect x="670" y="170" width="200" height="45" rx="6" fill="#831843"/>
+  <text x="690" y="193" class="agent">🔍 Scanner 3: GitHub</text>
+  <text x="690" y="206" class="model" fill="#f9a8d4">Haiku $1/$5</text>
+
+  <!-- Phase 2: Analysis -->
+  <text x="30" y="260" class="phase" fill="#3b82f6">ANALYSIS PHASE</text>
+  <line x1="130" y1="215" x2="340" y2="270" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="450" y1="215" x2="420" y2="270" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="770" y1="215" x2="500" y2="270" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <rect x="290" y="270" width="220" height="45" rx="6" fill="#1e3a8a"/>
+  <text x="310" y="293" class="agent">📊 Demand Analyst</text>
+  <text x="310" y="306" class="detail">Scores 0-100 · Sonnet $3/$15</text>
+
+  <line x1="400" y1="315" x2="400" y2="340" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <rect x="290" y="340" width="220" height="45" rx="6" fill="#1e3a8a"/>
+  <text x="310" y="363" class="agent">💡 Idea Synthesizer</text>
+  <text x="310" y="376" class="detail">CSV spreadsheet · Sonnet $3/$15</text>
+
+  <!-- GATE -->
+  <rect x="570" y="340" width="290" height="45" rx="6" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="590" y="363" class="agent" fill="#18181b">⏸️ HUMAN GATE</text>
+  <text x="590" y="376" class="detail" fill="#451a03">Operator picks idea from spreadsheet</text>
+  <line x1="510" y1="362" x2="570" y2="362" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6"/>
+
+  <!-- Phase 3: Build -->
+  <text x="30" y="425" class="phase" fill="#22c55e">BUILD PHASE</text>
+  <line x1="400" y1="385" x2="200" y2="435" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="400" y1="385" x2="450" y2="435" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="400" y1="385" x2="700" y2="435" stroke="#22c55e" stroke-width="1.5"/>
+
+  <rect x="80" y="435" width="180" height="45" rx="6" fill="#14532d"/>
+  <text x="100" y="458" class="agent">🏗️ Architect</text>
+  <text x="100" y="471" class="detail">12-factor · Sonnet</text>
+
+  <rect x="350" y="435" width="180" height="45" rx="6" fill="#14532d"/>
+  <text x="370" y="458" class="agent">⚙️ Builder ×2</text>
+  <text x="370" y="471" class="detail">Frontend + Backend · Sonnet</text>
+
+  <rect x="630" y="435" width="180" height="45" rx="6" fill="#78350f"/>
+  <text x="650" y="458" class="agent">📋 Reporter</text>
+  <text x="650" y="471" class="detail">Final report · Haiku</text>
+
+  <!-- Output -->
+  <rect x="290" y="495" width="320" height="20" rx="4" fill="#27272a"/>
+  <text x="310" y="509" class="detail" fill="#4ade80">→ shared/outputs/ → Dashboard → Download .zip</text>
+</svg>

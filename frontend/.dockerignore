@@ -1,0 +1,27 @@
+# Build context exclusions
+node_modules/
+.next/
+out/
+
+# Environment (NEVER in image)
+.env
+.env.*
+
+# Dev files
+*.md
+.eslintrc*
+.prettierrc*
+
+# Version control
+.git/
+.github/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Docker
+Dockerfile
+.dockerignore

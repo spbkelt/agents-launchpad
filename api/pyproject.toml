@@ -1,0 +1,16 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "N", "SIM"]
+ignore = [
+    "B008",   # Depends() in function defaults — standard FastAPI pattern
+    "B904",   # raise from — too noisy for HTTP exceptions
+    "N806",   # Constants in functions — we use UPPER for config dicts
+    "SIM105", # contextlib.suppress — less readable for our use case
+    "SIM115", # context manager for files — tempfile pattern is fine
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]

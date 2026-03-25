@@ -1,0 +1,38 @@
+# Build context exclusions — keep image small and secure
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+
+# Environment (NEVER include secrets in image)
+.env
+.env.*
+!.env.example
+
+# Dev/test files
+tests/
+*.md
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+pyproject.toml
+alembic.ini
+
+# Version control
+.git/
+.github/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker (prevent recursive context)
+Dockerfile
+.dockerignore

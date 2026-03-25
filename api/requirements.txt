@@ -1,0 +1,20 @@
+# OpenClaw Launchpad — API dependencies (slim: SQLite, no Redis/Qdrant)
+# Upgrade path: add asyncpg + redis + qdrant-client for multi-tenant (v1.0)
+
+fastapi>=0.115.0,<1.0
+uvicorn[standard]>=0.32.0,<1.0
+pydantic>=2.9.0,<3.0
+pydantic-settings>=2.6.0,<3.0
+sqlalchemy[asyncio]>=2.0.36,<3.0
+aiosqlite>=0.20.0,<1.0
+passlib[bcrypt]>=1.7.4,<2.0
+bcrypt==4.0.1
+pyjwt>=2.9.0,<3.0
+python-multipart>=0.0.12
+email-validator>=2.2.0,<3.0
+httpx>=0.28.0,<1.0
+docker>=7.1.0,<8.0
+
+# ── Test dependencies ──────────────────────────────────
+pytest>=8.0.0,<9.0
+pytest-asyncio>=0.24.0,<1.0

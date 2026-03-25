@@ -1,0 +1,236 @@
+# ═══════════════════════════════════════════════════════════
+# OpenClaw Launchpad — .gitignore
+# ═══════════════════════════════════════════════════════════
+
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.python-version
+
+# Distribution / packaging
+*.tar.gz
+*.zip
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+nosetests.xml
+
+# Linting / type checking
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.pyre/
+dmypy.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# ── Node.js / TypeScript ─────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# Build output
+dist/
+build/
+out/
+
+# Next.js
+.next/
+.vercel/
+.turbo/
+
+# Nuxt (in case of future framework change)
+.nuxt/
+.output/
+
+# Jest / Testing
+coverage/
+*.lcov
+.jest/
+
+# TypeScript
+*.tsbuildinfo
+
+# npm
+.npm/
+.eslintcache
+
+# Optional npm cache
+.cache/
+
+# ── Environment / Secrets ────────────────────────────────
+# NEVER commit secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+
+# ── Docker ───────────────────────────────────────────────
+# Local data directories (if any leak outside volumes)
+agent-data/
+workspace/
+tenant-data/
+
+# Docker Compose override for personal customizations
+# (the project ships a default override — don't ignore it)
+# docker-compose.local.yml
+
+# ── Terraform ────────────────────────────────────────────
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# ── Databases (local dev) ────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+test.db
+
+# ── IDE / Editor ─────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+Sessionx.vim
+.netrwhist
+tags
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+
+# ── OS ───────────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# macOS Finder
+.fseventsd
+.TemporaryItems
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+
+# ── Misc ─────────────────────────────────────────────────
+# Logs
+logs/
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Lock files (keep package-lock.json — it's committed)
+# yarn.lock  # uncomment if using npm only
+# pnpm-lock.yaml
+
+# Backup files
+*.bak
+*.backup
+*.orig
+*.tmp
+
+# Archives (don't commit built zips)
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+!deploy/**/*.tgz
+# Project memory
+memory/

@@ -1,0 +1,75 @@
+# Business Source License 1.1
+
+## Licensor
+Dmitrii Zolotnikov
+
+## Licensed Work
+Agents Launchpad (including all source code, configurations, and related components in this repository)
+
+---
+
+## 1. License Grant
+
+The Licensor grants you a non-exclusive, worldwide, non-transferable, non-sublicensable license to use, copy, modify, and create derivative works of the Licensed Work **for non-commercial and non-production purposes only**.
+
+---
+
+## 2. Commercial Use Restriction
+
+You may NOT use the Licensed Work for any commercial or production purposes, including but not limited to:
+
+- Running the software in a production environment
+- Offering the software as a service (SaaS, PaaS, hosted, or managed service)
+- Using the software internally within a business for commercial operations
+- Selling, sublicensing, or distributing the software or derivative works
+- Providing access to the software to third parties as part of a paid offering
+
+A separate commercial license is required for such use.
+
+---
+
+## 3. Change Date
+
+The Change Date for this license is **January 1, 2029**.
+
+On or after this date, the Licensed Work will automatically be licensed under the **Apache License, Version 2.0**.
+
+---
+
+## 4. Redistribution
+
+You may redistribute the Licensed Work for non-commercial purposes only, provided that:
+
+- This license is included with all copies
+- You retain all copyright notices
+- You clearly indicate any modifications made
+
+---
+
+## 5. No Trademark Rights
+
+This license does not grant any rights to use the Licensor’s name, trademarks, or branding.
+
+---
+
+## 6. Disclaimer
+
+THE LICENSED WORK IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+---
+
+## 7. Limitation of Liability
+
+IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE LICENSED WORK.
+
+---
+
+## 8. Commercial Licensing
+
+For commercial use, including production deployments, SaaS offerings, enterprise use, or redistribution, please contact:
+
+📧 your-email@example.com
+
+---
+
+© 2026 Dmitrii Zolotnikov. All rights reserved.

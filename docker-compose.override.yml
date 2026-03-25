@@ -1,0 +1,17 @@
+# ═══════════════════════════════════════════════════════════
+# Docker Compose — Development Overrides
+# ═══════════════════════════════════════════════════════════
+# Auto-loaded with: docker compose up
+# Skip with:        docker compose -f docker-compose.yml up
+#
+# macOS Docker Desktop: volume mounts cause ERRNO -35 deadlock.
+# Frontend runs production build. Use `make rebuild-frontend` for changes.
+
+services:
+  api:
+    environment:
+      DEBUG: "true"
+
+  frontend:
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://agents-launchpad.local:8000/api/v1}
