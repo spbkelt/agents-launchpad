@@ -139,7 +139,7 @@ override.tf.json
 test.db
 
 # ── IDE / Editor ─────────────────────────────────────────
-.vscode/
+.vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
