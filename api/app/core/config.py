@@ -13,6 +13,7 @@ Solution: store as str, expose a property that splits on comma.
 
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -31,7 +32,13 @@ class Settings(BaseSettings):
 
     # Stored as comma-separated string to avoid pydantic-settings JSON parsing issue.
     # Access via settings.cors_origins property.
-    ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:8000"
+    # Include .local hosts so dashboards at http://agents-launchpad.local:3000 work when the
+    # API is reached at http://localhost:8000 (cross-origin; each host must be listed).
+    ALLOWED_ORIGINS: str = (
+        "http://localhost:3000,http://localhost:8000,"
+        "http://127.0.0.1:3000,http://127.0.0.1:8000,"
+        "http://agents-launchpad.local:3000,http://agents-launchpad.local:8000"
+    )
 
     @property
     def cors_origins(self) -> list[str]:
@@ -60,6 +67,13 @@ class Settings(BaseSettings):
     ANTHROPIC_API_KEY: str = ""
     OPENAI_API_KEY: str = ""
     GOOGLE_API_KEY: str = ""
+
+    @field_validator("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", mode="before")
+    @classmethod
+    def strip_llm_keys(cls, v: object) -> str:
+        if v is None:
+            return ""
+        return str(v).strip()
 
     @property
     def configured_providers(self) -> list[str]:

@@ -34,10 +34,15 @@ services:
     logging: *default-logging
     ports:
       - "8000:8000"
+    # Load secrets and LLM keys straight from the project .env (no Compose interpolation).
+    # Interpolation breaks on some values (e.g. '$' in keys) and the API image has no /app/.env.
+    env_file:
+      - .env
     environment:
       - DATABASE_URL=sqlite+aiosqlite:///data/openclaw.db
       - SECRET_KEY=${SECRET_KEY:-change-me-before-deploy}
-      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:8000,http://agents-launchpad.local:3000,http://agents-launchpad.local:8000}
+      # Same default as api Settings.ALLOWED_ORIGINS — override only if you need extra hosts.
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:8000,http://127.0.0.1:3000,http://127.0.0.1:8000,http://agents-launchpad.local:3000,http://agents-launchpad.local:8000}
       - BASE_DOMAIN=${BASE_DOMAIN:-localhost}
       - DEBUG=${DEBUG:-false}
       - WORKSPACE_ROOT=/var/lib/openclaw/workspace
@@ -47,10 +52,7 @@ services:
       - WORKSPACE_VOLUME=${COMPOSE_PROJECT_NAME:-agents-launchpad}_workspace
       - OPENCLAW_INTERNAL_NETWORK=${COMPOSE_PROJECT_NAME:-agents-launchpad}_internal
       - OPENCLAW_PUBLIC_NETWORK=${COMPOSE_PROJECT_NAME:-agents-launchpad}_public
-      # LLM API keys — read from .env, passed to Gateway containers at deploy time
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      # LLM API keys: from env_file (.env) above; do not pass ${VAR} here or empty values can override.
     volumes:
       - sqlite-data:/data
       - gateway-data:/var/lib/openclaw/gateways
