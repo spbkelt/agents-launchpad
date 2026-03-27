@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/api/.venv/bin/python",
+  "python.analysis.extraPaths": ["${workspaceFolder}/api"],
+  "python.envFile": "${workspaceFolder}/.env",
+  "pylint.importStrategy": "fromEnvironment",
+  "ruff.configuration": "${workspaceFolder}/api/pyproject.toml"
+}
