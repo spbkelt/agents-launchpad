@@ -11,7 +11,10 @@ import os
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
 os.environ["SECRET_KEY"] = "test-secret-key-not-for-production"
 os.environ["BASE_DOMAIN"] = "localhost"
-os.environ["ALLOWED_ORIGINS"] = "http://localhost:3000"
+os.environ["ALLOWED_ORIGINS"] = (
+    "http://localhost:3000,http://localhost:8000,"
+    "http://agents-launchpad.local:3000,http://agents-launchpad.local:8000"
+)
 os.environ["ANTHROPIC_API_KEY"] = "sk-ant-test-key-for-ci"
 
 import pytest
