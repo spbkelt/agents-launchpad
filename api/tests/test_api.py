@@ -13,6 +13,36 @@ from httpx import AsyncClient
 # ═══════════════════════════════════════════════════════════
 
 
+class TestCors:
+    """Browser preflight must succeed for dashboard (.local) → API (localhost) setups."""
+
+    @pytest.mark.asyncio
+    async def test_options_login_preflight_allowed_origin(self, client: AsyncClient):
+        res = await client.options(
+            "/api/v1/auth/login",
+            headers={
+                "Origin": "http://agents-launchpad.local:3000",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        assert res.status_code == 200
+        assert res.headers.get("access-control-allow-origin") == "http://agents-launchpad.local:3000"
+        assert "POST" in (res.headers.get("access-control-allow-methods") or "")
+
+    @pytest.mark.asyncio
+    async def test_options_preflight_disallowed_origin(self, client: AsyncClient):
+        res = await client.options(
+            "/api/v1/auth/login",
+            headers={
+                "Origin": "https://malicious.example",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        assert res.status_code == 400
+
+
 class TestHealth:
     @pytest.mark.asyncio
     async def test_health_returns_200(self, client: AsyncClient):
@@ -116,6 +146,16 @@ class TestAuth:
             "password": "whatever",
         })
         assert res.status_code == 401
+
+    @pytest.mark.asyncio
+    async def test_login_email_case_insensitive(self, client: AsyncClient, test_user):
+        await client.post("/api/v1/auth/register", json=test_user)
+        res = await client.post("/api/v1/auth/login", json={
+            "email": "Test@AGENTS.DEV",
+            "password": test_user["password"],
+        })
+        assert res.status_code == 200
+        assert "access_token" in res.json()
 
     @pytest.mark.asyncio
     async def test_me_authenticated(self, client: AsyncClient, auth_headers):
