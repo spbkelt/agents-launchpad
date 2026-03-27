@@ -270,7 +270,7 @@ rebuild-api: ## Rebuild API after code changes
 	@echo "✅ API rebuilt and restarted"
 
 reload-api: ## Restart API to pick up .env changes (no rebuild)
-	docker compose up -d api
+	docker compose up -d --force-recreate api
 	@echo "✅ API restarted with current .env"
 
 # ═══════════════════════════════════════════════════════════
