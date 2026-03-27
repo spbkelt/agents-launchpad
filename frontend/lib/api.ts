@@ -4,7 +4,26 @@
  * Single-owner multi-agent orchestration platform.
  */
 
+import {
+  APIError,
+  ApiConnectionError,
+  parseFastAPIErrorBody,
+} from "./errors";
+import { getLoginRedirectUrl } from "./navigation";
+
+export {
+  APIError,
+  ApiConnectionError,
+  getUserFacingErrorMessage,
+  isAPIError,
+  isApiConnectionError,
+} from "./errors";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+
+function isCredentialAttempt(method: string, path: string): boolean {
+  return method === "POST" && (path === "/auth/login" || path === "/auth/register");
+}
 
 // ── Types ─────────────────────────────────────────────────
 
@@ -99,43 +118,39 @@ export function isAuthenticated(): boolean {
 
 // ── Fetch wrapper ───────────────────────────────────────
 
-class APIError extends Error {
-  constructor(public status: number, public detail: string) {
-    super(detail);
-    this.name = "APIError";
-  }
-}
-
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   const token = getToken();
-  if (token) headers["Authorization"] = `Bearer ${token}`;
+  if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API_URL}${path}`, {
-    method, headers,
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiConnectionError();
+  }
 
   if (!res.ok) {
-    // Handle token expired — redirect to login
-    if (res.status === 401) {
+    const errJson: unknown = await res.json().catch(() => null);
+    const detail = errJson
+      ? parseFastAPIErrorBody(errJson, res.status)
+      : `Request failed (${res.status}).`;
+
+    if (res.status === 401 && !isCredentialAttempt(method, path)) {
       clearToken();
-      if (typeof window !== "undefined") window.location.href = "/login";
+      if (typeof window !== "undefined") window.location.assign(getLoginRedirectUrl());
       throw new APIError(401, "Session expired");
     }
 
-    const err = await res.json().catch(() => ({ detail: "Unknown error" }));
-    // FastAPI 422 returns detail as array of objects
-    const detail = typeof err.detail === 'string'
-      ? err.detail
-      : Array.isArray(err.detail)
-        ? err.detail.map((e: any) => e.msg || e).join(', ')
-        : `HTTP ${res.status}`;
     throw new APIError(res.status, detail);
   }
 
   if (res.status === 204) return {} as T;
-  return res.json();
+  return (await res.json()) as T;
 }
 
 export const api = {

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api, Gateway, HealthStatus, isAuthenticated } from "@/lib/api";
+import { navigateToLoginPreservingReturn } from "@/lib/navigation";
 import {
   Server, Activity, AlertCircle, Plus, Cpu,
   Brain, Zap, Truck, MessageCircle,
