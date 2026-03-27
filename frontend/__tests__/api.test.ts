@@ -1,3 +1,5 @@
+/** @jest-environment jsdom */
+
 /**
  * API Client Unit Tests
  * ─────────────────────
@@ -20,10 +22,29 @@ const mockLocalStorage = {
 };
 Object.defineProperty(global, 'localStorage', { value: mockLocalStorage });
 
+/** jsdom does not implement navigation; session-expiry path calls location.assign. */
+const locationAssignMock = jest.fn();
+beforeAll(() => {
+  Object.defineProperty(window, 'location', {
+    configurable: true,
+    writable: true,
+    value: {
+      href: 'http://localhost/',
+      pathname: '/',
+      search: '',
+      assign: locationAssignMock,
+      replace: jest.fn(),
+      reload: jest.fn(),
+    },
+  });
+});
+
 // Import after mocks are set
 import { api, setToken, clearToken, isAuthenticated } from '../lib/api';
+import { ApiConnectionError } from '../lib/errors';
 
 beforeEach(() => {
+  locationAssignMock.mockClear();
   mockFetch.mockReset();
   // Clear store but preserve mock implementations
   Object.keys(store).forEach(k => delete store[k]);
@@ -118,6 +139,25 @@ describe('Error Handling', () => {
     });
 
     await expect(api.get('/agents')).rejects.toThrow();
+  });
+
+  test('401 on credential endpoints exposes server detail (no generic redirect-only message)', async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: () => Promise.resolve({ detail: 'Invalid credentials' }),
+    });
+
+    await expect(
+      api.post('/auth/login', { email: 'a@b.co', password: 'wrong' }),
+    ).rejects.toMatchObject({ status: 401, detail: 'Invalid credentials' });
+    expect(mockFetch).toHaveBeenCalled();
+  });
+
+  test('fetch network failure throws ApiConnectionError', async () => {
+    mockFetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+
+    await expect(api.get('/health')).rejects.toBeInstanceOf(ApiConnectionError);
   });
 
   test('409 conflict returns error with detail', async () => {

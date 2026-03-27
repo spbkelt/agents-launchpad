@@ -955,24 +955,24 @@ function GatewayDetail({ gateway, onBack, onAction }: { gateway: Gateway; onBack
   const [logs, setLogs] = useState("");
   const [artifacts, setArtifacts] = useState<any[]>([]);
 
-  const fetchLogs = async () => {
+  const fetchLogs = useCallback(async () => {
     try {
       const result = await api.get<{ logs: string }>(`/gateways/${gateway.id}/logs?lines=200`);
       setLogs(result.logs);
     } catch { setLogs("Failed to fetch logs"); }
-  };
+  }, [gateway.id]);
 
-  const fetchArtifacts = async () => {
+  const fetchArtifacts = useCallback(async () => {
     try {
       const result = await api.get<{ artifacts: any[] }>(`/gateways/${gateway.id}/artifacts`);
       setArtifacts(result.artifacts || []);
     } catch { setArtifacts([]); }
-  };
+  }, [gateway.id]);
 
   useEffect(() => {
-    if (activeTab === "logs") fetchLogs();
-    if (activeTab === "outputs") fetchArtifacts();
-  }, [activeTab]);
+    if (activeTab === "logs") void fetchLogs();
+    if (activeTab === "outputs") void fetchArtifacts();
+  }, [activeTab, fetchLogs, fetchArtifacts]);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
   const downloadUrl = (path: string) => {
@@ -1139,27 +1139,27 @@ function GatewaysPageContent() {
   const [selectedGateway, setSelectedGateway] = useState<Gateway | null>(null);
   const [configuredProviders, setConfiguredProviders] = useState<string[]>([]);
 
-  const fetchGateways = async () => {
+  const fetchGateways = useCallback(async () => {
     try {
       const data = await api.get<Gateway[]>("/gateways");
       setGateways(data);
-      if (selectedGateway) {
-        const updated = data.find(g => g.id === selectedGateway.id);
-        if (updated) setSelectedGateway(updated);
-        else setSelectedGateway(null);
-      }
+      setSelectedGateway(prev => {
+        if (!prev) return null;
+        const updated = data.find(g => g.id === prev.id);
+        return updated ?? null;
+      });
     } catch { /* ignore */ }
     finally { setLoading(false); }
-  };
+  }, []);
 
   useEffect(() => {
     if (!isAuthenticated()) { window.location.href = "/login"; return; }
-    fetchGateways();
+    void fetchGateways();
     // Fetch configured providers
     api.get<{ configured_providers: string[] }>("/settings")
       .then(s => setConfiguredProviders(s.configured_providers))
       .catch(() => {});
-  }, []);
+  }, [fetchGateways]);
 
   // Initialize stage counts when preset changes
   useEffect(() => {
