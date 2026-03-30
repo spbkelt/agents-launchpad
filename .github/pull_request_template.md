@@ -1,31 +1,150 @@
-## What
+## Summary
 
-Brief description of what this PR does.
+Describe the problem and change in 2–5 bullets:
 
-## Why
+If this PR fixes a **release blocker** or critical regression, put that in the **title** (e.g. `fix(api): …`, `fix(gateway): …`) and link the matching issue so maintainers can triage quickly.
 
-Context on why this change is needed.
+- Problem:
+- Why it matters:
+- What changed:
+- What did NOT change (scope boundary):
 
-## How
+## Change Type (select all)
 
-Key implementation details or trade-offs worth noting.
-
-## Type
-
-- [ ] Feature
 - [ ] Bug fix
-- [ ] Refactor
-- [ ] Documentation
-- [ ] Infrastructure / CI
+- [ ] Feature
+- [ ] Refactor required for the fix
+- [ ] Docs
+- [ ] Security hardening
+- [ ] Chore/infra
 
-## Checklist
+## Scope (select all touched areas)
 
-- [ ] Tests added/updated
-- [ ] `make lint` passes
-- [ ] `make test` passes
-- [ ] Documentation updated (if API or behavior changed)
-- [ ] No secrets committed
+- [ ] Control plane (API / fleet provisioning)
+- [ ] Dashboard / frontend
+- [ ] Gateway / OpenClaw runtime (containers, workspace)
+- [ ] Presets / pipelines / agent definitions
+- [ ] Auth / sessions / tokens
+- [ ] Workspace / storage / artifacts
+- [ ] Docker / Compose / deployment
+- [ ] API / contracts / OpenAPI
+- [ ] CI/CD / tooling
 
-## Screenshots
+## Linked Issue/PR
 
-If UI changes, include before/after screenshots.
+- Closes #
+- Related #
+- [ ] This PR fixes a bug or regression
+
+## Root Cause / Regression History (if applicable)
+
+For bug fixes or regressions, explain **why** this happened, not just what changed. Otherwise write `N/A`. If the cause is unclear, write `Unknown`.
+
+- Root cause:
+- Missing detection / guardrail:
+- Prior context (`git blame`, prior PR, issue, or refactor if known):
+- Why this regressed now:
+- If unknown, what was ruled out:
+
+## Regression Test Plan (if applicable)
+
+For bug fixes or regressions, name the smallest reliable test coverage that should have caught this. Otherwise write `N/A`.
+
+- Coverage level that should have caught this:
+  - [ ] Unit test (API or frontend)
+  - [ ] Integration / API test (`api/tests`)
+  - [ ] Compose / smoke check
+  - [ ] Existing coverage already sufficient
+- Target test or file:
+- Scenario the test should lock in:
+- Why this is the smallest reliable guardrail:
+- Existing test that already covers this (if any):
+- If no new test is added, why not:
+
+## User-visible / Behavior Changes
+
+List user-visible changes (including defaults, env vars, `docker-compose`, dashboard).  
+If none, write `None`.
+
+## Diagram (if applicable)
+
+For UI changes or non-trivial flows (provisioning, gateway lifecycle), include a small ASCII diagram reviewers can scan quickly. Otherwise write `N/A`.
+
+```text
+Before:
+[user action] -> [old state]
+
+After:
+[user action] -> [new state] -> [result]
+```
+
+## Security Impact (required)
+
+- New permissions/capabilities? (`Yes`/`No`)
+- Secrets/tokens handling changed? (`Yes`/`No`)
+- New/changed network calls? (`Yes`/`No`)
+- Docker socket / container execution surface changed? (`Yes`/`No`)
+- Data access scope changed (DB, workspace volumes)? (`Yes`/`No`)
+- If any `Yes`, explain risk + mitigation:
+
+## Repro + Verification
+
+### Environment
+
+- OS:
+- Docker / Compose version (if relevant):
+- Python / Node version (if relevant):
+- LLM provider (if relevant, redact keys):
+- Relevant config (redacted `.env` keys only):
+
+### Steps
+
+1.
+2.
+3.
+
+### Expected
+
+-
+
+### Actual
+
+-
+
+## Evidence
+
+Attach at least one:
+
+- [ ] Failing test/log before + passing after
+- [ ] Trace/log snippets
+- [ ] Screenshot/recording (dashboard or UI)
+- [ ] Perf numbers (if relevant)
+
+## Human Verification (required)
+
+What you personally verified (not just CI), and how:
+
+- Verified scenarios:
+- Edge cases checked:
+- What you did **not** verify:
+
+## Review Conversations
+
+- [ ] I replied to or resolved every bot review conversation I addressed in this PR.
+- [ ] I left unresolved only the conversations that still need reviewer or maintainer judgment.
+
+If a bot review conversation is addressed by this PR, resolve that conversation yourself. Do not leave bot review conversation cleanup for maintainers.
+
+## Compatibility / Migration
+
+- Backward compatible? (`Yes`/`No`)
+- Config/env / Compose changes? (`Yes`/`No`)
+- Migration needed? (`Yes`/`No`)
+- If yes, exact upgrade steps:
+
+## Risks and Mitigations
+
+List only real risks for this PR. Add/remove entries as needed. If none, write `None`.
+
+- Risk:
+  - Mitigation:

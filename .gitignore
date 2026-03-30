@@ -138,6 +138,12 @@ override.tf.json
 *.sqlite3
 test.db
 
+# ── Cursor ───────────────────────────────────────────────
+# Ignore local workspace state; version rules under .cursor/rules/
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+
 # ── IDE / Editor ─────────────────────────────────────────
 .vscode/
 !.vscode/extensions.json

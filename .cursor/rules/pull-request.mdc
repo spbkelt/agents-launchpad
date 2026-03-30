@@ -1,0 +1,18 @@
+---
+description: Draft pull request descriptions using the repo GitHub PR template
+alwaysApply: false
+---
+
+When the user asks to **create a PR**, **open a pull request**, **write a PR description**, or **prepare a PR** from Cursor (including via GitHub CLI or paste into github.com):
+
+1. **Read** `.github/pull_request_template.md` and use it as the **single structure** for the PR body. Do not invent a shorter ad-hoc format unless the user explicitly asks for a minimal summary.
+
+2. **Fill sections** using the **current branch’s actual changes** as the source of truth (`git diff` / `git log` against the merge base with `main` or the stated target branch). Mark checkboxes and lists honestly; use `N/A` or `None` where the template allows.
+
+3. **Do not** copy placeholder-only content: replace bullets with concrete text for this change.
+
+4. If the user will open the PR in the **browser**, note that GitHub will still pre-fill from the same file—they can paste your filled body over the template or replace sections.
+
+5. If using **`gh pr create`**, suggest passing the body with a file or heredoc so it matches the template, e.g. save the filled description to a temp file and `gh pr create --body-file ...` (or `--title` + `--body` with the composed markdown).
+
+6. Keep **secrets out** of the PR body (redact keys, tokens, internal URLs if needed).
